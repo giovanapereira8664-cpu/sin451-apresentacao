@@ -1,90 +1,51 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Configuração insegura em contêineres: ferramentas clássicas × IA</title><style>
-:root{
-  --fundo:#0b0e14;
-  --superficie:#121722;
-  --elevado:#182030;
-  --linha:#263042;
-  --tinta:#f3f4f6;
-  --suave:#9ca3af;
-  --acento:#e11d48;
-  --acento-suave:rgba(225,29,72,.14);
-  --laranja:#f59e0b;
-  --verde:#10b981;
-  --vermelho:#f43f5e;
-  --azul:#38bdf8;
-}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#06080c;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+:root{--tinta:#1b1b1a;--suave:#52514e;--fundo:#fcfcfb;--linha:#e4e3df;--azul:#2a78d6;--laranja:#eb6834;--verde:#0d8a5a;--vermelho:#c0392b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#2b2b29;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta)}
 #palco{position:absolute;width:1280px;height:720px;left:50%;top:50%;transform-origin:center}
-.slide{
-  position:absolute;inset:0;
-  background:radial-gradient(circle at 90% 10%,rgba(225,29,72,.14),transparent 42%),
-             radial-gradient(circle at 12% 90%,rgba(56,189,248,.07),transparent 45%),
-             linear-gradient(160deg,#101520 0%,#0a0d13 100%);
-  padding:36px 56px 34px;display:none;flex-direction:column;overflow:hidden;gap:6px;
-  border:1px solid var(--linha);
-}
+.slide{position:absolute;inset:0;background:var(--fundo);padding:58px 72px;display:none;flex-direction:column;overflow:hidden}
 .slide.ativo{display:flex}
-h1{font:700 46px/1.12 Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px;color:#fff}
-h2{font:700 32px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 18px;color:#fff;display:flex;align-items:center;gap:10px;flex-shrink:0}
-h2::before{content:"";display:inline-block;width:5px;height:24px;border-radius:3px;background:var(--acento);flex-shrink:0}
-h3{font-size:17px;margin:0 0 8px;color:#e5e7eb;font-weight:600}
-p,li{font-size:18.5px;line-height:1.42;color:var(--tinta)}
-ul{margin:0;padding-left:20px}
-li{margin:6px 0}
-code,pre{font-family:"JetBrains Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
-code{font-size:.84em;background:var(--elevado);color:#fda4af;border:1px solid var(--linha);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere;word-break:break-word}
-pre{background:#080b10;color:#e5e7eb;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.36;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
-.capa{justify-content:center;padding:56px 76px}
-.capa h1{font-size:52px;max-width:1020px;color:#fff}
-.kicker{display:inline-block;width:fit-content;background:var(--acento-suave);color:#fb7185;border:1px solid rgba(225,29,72,.35);padding:5px 14px;border-radius:999px;font-weight:600;font-size:14.5px;margin-bottom:14px}
-.sub{font-size:22px;color:var(--suave);margin:0 0 24px;max-width:920px}
-.autor{font-size:18px;color:#e5e7eb;border-left:3px solid var(--acento);padding-left:14px}
-.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;flex:1;min-height:0;align-content:start}
-.duas>div{min-width:0;max-width:100%;overflow:hidden}
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0}
-.card{border:1px solid var(--linha);border-radius:12px;padding:18px;background:var(--superficie);min-width:0;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.card p{font-size:16px;color:var(--suave)}
-.grande{font-size:24px;line-height:1.35;color:#fff;margin-top:0}
-.destaque{font-size:20px;line-height:1.4;background:var(--superficie);border:1px solid var(--linha);border-left:4px solid var(--acento);border-radius:0 12px 12px 0;padding:16px 18px}
-.evid{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-left:4px solid var(--laranja);padding:10px 14px;font-size:14.5px;line-height:1.38;border-radius:0 8px 8px 0;margin-top:12px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
-.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;position:relative;z-index:2;clear:both}
-.par>div{min-width:0}
-.par span{display:block;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--suave);margin-bottom:4px}
-.par pre{font-size:12px;line-height:1.32;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.par div:first-child pre{border-left:3px solid var(--vermelho)}
-.par div:last-child pre{border-left:3px solid var(--verde)}
-.ref{margin-top:auto;padding-top:10px;font-size:13px;line-height:1.35;color:var(--suave);border-top:1px solid var(--linha);flex-shrink:0;overflow-wrap:anywhere}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
-.nums div{border:1px solid var(--linha);border-radius:12px;padding:14px 16px;background:var(--superficie);font-size:14.5px;color:var(--suave)}
-.nums b{display:block;font:700 38px Inter,system-ui,sans-serif;color:#fff;margin-bottom:2px}
-.metodo{background:var(--superficie);border:1px solid var(--linha);border-top:4px solid var(--azul);border-radius:12px;padding:16px 18px}
-.metodo.ia{border-top-color:var(--acento)}
-.metodo li{font-size:17px}
-.fluxo{text-align:center;font-size:16px;line-height:1.35;color:#f3f4f6;background:var(--elevado);border:1px solid var(--linha);border-radius:24px;padding:10px 16px;margin-top:12px;margin-bottom:10px;flex-shrink:0}
-.formulas p{font-size:20px;background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:12px 16px;margin:0 0 12px}
-.formulas small{color:var(--suave);font-size:15px}
-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15.5px;background:var(--superficie);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
-th{background:var(--elevado);color:#e5e7eb;font-weight:600;text-align:left;border-bottom:1px solid var(--linha);padding:8px 10px;line-height:1.25;overflow-wrap:anywhere}
-td{padding:6px 10px;border-bottom:1px solid var(--linha);overflow-wrap:anywhere;word-break:break-word;line-height:1.28;vertical-align:top}
-tr:last-child td{border-bottom:none}
-table.peq{font-size:14.5px;margin-bottom:12px}
+h1{font:600 52px/1.1 Georgia,"Times New Roman",serif;margin:0 0 18px}h2{font:600 34px/1.15 Georgia,serif;margin:0 0 18px;flex-shrink:0}
+h3{font-size:20px;margin:0 0 10px;color:var(--suave);font-weight:600}
+p,li{font-size:18.5px;line-height:1.42}ul{margin:0;padding-left:24px}li{margin:6px 0}
+code,pre{font-family:"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}code{font-size:.85em;background:#efeee9;padding:1px 6px;border-radius:4px}
+pre{background:#f1f0eb;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;margin:8px 0;white-space:pre-wrap}
+.capa{justify-content:center}.capa h1{font-size:56px;max-width:1000px}.kicker{color:var(--azul);font-weight:600;font-size:18px;letter-spacing:.02em}
+.sub{font-size:26px;color:var(--suave);margin:0 0 30px}.autor{font-size:22px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1}.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid var(--linha);border-radius:12px;padding:22px;background:#fff}.card p{font-size:18px}
+.grande{font-size:28px;line-height:1.35}.destaque{font-size:25px;line-height:1.4;border-left:5px solid var(--azul);padding-left:18px}
+.evid{background:#fdf1ea;border-left:4px solid var(--laranja);padding:10px 14px;font-size:14.5px;line-height:1.38;border-radius:0 8px 8px 0;margin-top:12px;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px;position:relative;z-index:2;clear:both}.par span{display:block;font-size:13px;font-weight:700;color:var(--suave);margin-bottom:4px}
+.par pre{font-size:12px;line-height:1.32;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.par div:first-child pre{border-left:3px solid var(--vermelho)}.par div:last-child pre{border-left:3px solid var(--verde)}
+.ref{position:absolute;bottom:26px;left:72px;right:72px;font-size:14px;color:var(--suave)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:26px}.nums div{border:1px solid var(--linha);border-radius:12px;padding:16px;background:#fff;font-size:17px;color:var(--suave)}
+.nums b{display:block;font:600 44px Georgia,serif;color:var(--tinta)}
+.metodo{border-top:5px solid var(--azul);padding-top:14px}.metodo.ia{border-color:var(--laranja)}.metodo li{font-size:19px}
+.fluxo{text-align:center;font-size:16.5px;line-height:1.35;color:var(--suave);background:#f1f0eb;border-radius:24px;padding:10px 16px;margin-top:12px;margin-bottom:10px;flex-shrink:0}
+.formulas p{font-size:24px;margin:0 0 18px}.formulas small{color:var(--suave);font-size:17px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:16px}th{color:var(--suave);font-weight:600;text-align:left;border-bottom:2px solid var(--linha);padding:7px 10px;overflow-wrap:anywhere}
+td{padding:6px 10px;border-bottom:1px solid var(--linha);overflow-wrap:anywhere;word-break:break-word;vertical-align:top}table.peq{font-size:16px;margin-bottom:18px}
 td.mal{color:var(--vermelho);font-weight:600}td.bem{color:var(--verde);font-weight:600}
-.fig{max-width:100%;max-height:520px;object-fit:contain;align-self:center;background:#fff;border-radius:12px;padding:8px;border:1px solid var(--linha)}
-.aviso{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);color:#fde68a;border-radius:10px;padding:12px 16px;font-size:16px}
-.links{margin-top:20px;display:flex;gap:14px;align-items:center}
-.links a{display:inline-block;background:var(--elevado);border:1px solid var(--linha);color:#fda4af;text-decoration:none;padding:10px 18px;border-radius:10px;font-size:16px;font-weight:600}
-.links a:hover{border-color:var(--acento);background:var(--acento-suave)}
-#barra{position:fixed;left:0;bottom:0;height:4px;background:var(--acento);transition:width .2s;z-index:10}
-#num{position:fixed;right:16px;bottom:10px;color:#9ca3af;font-size:13px;font-weight:600;z-index:10}
-@media print{
-  @page{size:1280px 720px;margin:0}
-  html,body{background:#0b0e14;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  #palco{position:static;transform:none!important;width:auto;height:auto}
-  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;border:none}
-  #barra,#num{display:none}
-}
+.fig{max-width:100%;max-height:540px;object-fit:contain;align-self:center;background:#fff;border-radius:8px}
+.aviso{background:#fff6dc;border:1px solid #f0d58a;border-radius:8px;padding:12px 16px;font-size:18px}
+.links a{color:var(--azul);font-size:20px}
+#barra{position:fixed;left:0;bottom:0;height:4px;background:var(--azul);transition:width .2s}#btn-voltar-topo{position:fixed;top:14px;left:18px;z-index:9999;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid #d6d5cf;background:#ffffff;color:#1b1b1a;text-decoration:none;font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:border-color .15s,background .15s,color .15s}#btn-voltar-topo:hover{border-color:#2a78d6;background:#f1f0eb;color:#2a78d6}@media print{#btn-voltar-topo{display:none!important}}#num{position:fixed;right:14px;bottom:10px;color:#bbb;font-size:13px}
+@media print{@page{size:1280px 720px;margin:0}html,body{background:#fff}#palco{position:static;transform:none!important;width:auto;height:auto}
+.slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always}#barra,#num{display:none}}
+
+.links{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.links a,.btn-home-slide{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:8px;border:1px solid #d6d5cf;background:#ffffff;color:#1b1b1a!important;text-decoration:none!important;font-size:16px!important;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:border-color .15s,background .15s,color .15s}
+.links a:hover,.btn-home-slide:hover{border-color:var(--azul);background:#f1f0eb;color:var(--azul)!important}
+.links a.prim{background:var(--azul);border-color:var(--azul);color:#ffffff!important}
+.links a.prim:hover{background:#1f65ba;border-color:#1f65ba;color:#ffffff!important}
+.top-nav-slide{position:fixed;top:14px;right:18px;z-index:50}
+@media print{.top-nav-slide,.links{display:none!important}}
+
+.top-voltar-slide{position:fixed;top:14px;left:18px;z-index:60}
+.btn-voltar-slide{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid #d6d5cf;background:#ffffff;color:#1b1b1a!important;text-decoration:none!important;font-size:14px!important;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:border-color .15s,background .15s,color .15s}
+.btn-voltar-slide:hover{border-color:var(--azul);background:#f1f0eb;color:var(--azul)!important}
+@media print{.top-voltar-slide{display:none!important}}
 </style></head><body><div id="palco"><section class="slide capa"><p class="kicker">SIN 451 — Segurança da Informação · UFV Campus Rio Paranaíba · 2026/2</p><h1>Configuração insegura em contêineres: ferramentas clássicas × IA</h1><p class="sub">Desenvolvimento e avaliação empírica de uma ferramenta de análise de vulnerabilidades</p><p class="autor">Giovana Pereira da Silva, Gabriel Mello Lobo e Lucas Dias de Queiroz · novembro de 2026</p></section>
 <section class="slide "><h2>O problema</h2><div class="duas"><div><p class="grande">Quase toda aplicação hoje roda em contêiner, e a segurança começa no arquivo que monta esse contêiner.</p><p>Um <code>Dockerfile</code> ou <code>docker-compose.yml</code> mal escrito leva a falha para todo ambiente onde a imagem rodar.</p></div><div><h3>Pergunta do trabalho</h3><p class="destaque">Para detectar configuração insegura, ferramentas clássicas de análise estática são melhores ou piores que modelos de linguagem? O tamanho do modelo importa?</p></div></div></section>
 <section class="slide "><h2>As 3 falhas analisadas</h2><div class="tres"><div class="card"><h3>Versão não fixada</h3><p>A imagem ou o pacote pode mudar sem você saber?</p><pre>FROM python:alpine
@@ -117,7 +78,7 @@ MYSQL_ROOT_PASSWORD: senha123</pre></div><div><span>Corrigido</span><pre>environ
 <section class="slide "><h2>Custo e tempo</h2><table><tr><th>Método</th><th>Tempo</th><th>Uso da API</th></tr><tr><td>Clássico (Hadolint + Checkov + regras)</td><td>11 s no corpus</td><td>—</td></tr><tr><td>IA pequeno (nemotron-3.5-bolt-e4b)</td><td>1.0 s por arquivo</td><td>52.306 tokens · 0 resposta(s) inválida(s)</td></tr><tr><td>IA médio (nemotron-3.5-lightning-30b-a3b)</td><td>9.0 s por arquivo</td><td>96.732 tokens · 26 resposta(s) inválida(s)</td></tr><tr><td>IA grande (nemotron-3-ultra-550b-a55b)</td><td>16.7 s por arquivo</td><td>83.776 tokens · 9 resposta(s) inválida(s)</td></tr></table></section>
 <section class="slide "><h2>Limitações</h2><ul><li>Corpus pequeno e gabarito anotado por uma só pessoa.</li><li>Checkov não analisa docker-compose (só o detector de segredos) nem alguns nomes de Dockerfile.</li><li>Regras próprias não conhecem o usuário padrão da imagem base.</li><li>Respostas da IA podem variar entre dias; o cache guarda as usadas.</li><li>Catálogo de modelos da NVIDIA muda com frequência.</li></ul></section>
 <section class="slide "><h2>Conclusão</h2><ul><li>As regras próprias obtiveram o maior F1 geral no conjunto de teste (0,8387; 0,8000 em todos os arquivos), superando A1 (0,7647) e A0 (0,3404).</li><li>Entre os modelos de IA no teste, IA-grande alcançou F1 de 0,5965 contra 0,4444 de IA-pequeno e 0,0000 de IA-medio, destacando-se em HARDCODED_SECRET (0,7000 vs. 0,5263).</li><li>A análise clássica e as regras próprias rodam localmente em segundos (7,7 s no Hadolint, 3,4 s no Checkov e 0,05 s nas regras próprias) sem tokens, enquanto a IA tem maior latência por arquivo (cerca de 6–23 s no IA-grande vs. ~0,7–2,1 s no IA-pequeno) e consome tokens de entrada e saída.</li></ul></section>
-<section class="slide capa"><h1>Obrigada!</h1><p class="sub">Perguntas?</p><p>Código e dados: https://github.com/giovanapereira8664-cpu/sin451-container-security-benchmark-ou-sin451-devsecops-container-audit</p><p class="links"><a href="http://127.0.0.1:8451/painel.html">Painel de resultados</a> · <a href="http://127.0.0.1:8451/analisar">Análise ao vivo (app local)</a></p></section></div><div id="barra"></div><div id="num"></div><script>
+<section class="slide capa"><h1>Obrigada!</h1><p class="sub">Perguntas?</p><p>Código e dados: https://github.com/giovanapereira8664-cpu/sin451-container-security-benchmark-ou-sin451-devsecops-container-audit</p><p class="links"><a class="prim" href="http://127.0.0.1:8451/painel.html">Painel de resultados</a> · <a href="http://127.0.0.1:8451/analisar">Análise ao vivo (app local)</a></p></section></div><a id="btn-voltar-topo" href="http://127.0.0.1:8451/">← Voltar</a><div id="barra"></div><div id="num"></div><script>
 const s=[...document.querySelectorAll('.slide')],palco=document.getElementById('palco');let i=Math.max(0,Math.min(s.length-1,(parseInt(location.hash.slice(1))||1)-1));
 function ajusta(){const k=Math.min(innerWidth/1280,innerHeight/720);palco.style.transform=`translate(-50%,-50%) scale(${k})`}
 function vai(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,j)=>x.classList.toggle('ativo',j===i));history.replaceState(null,'','#'+(i+1));
@@ -126,5 +87,4 @@ addEventListener('keydown',ev=>{if(['ArrowRight','PageDown',' ','Enter'].include
 else if(ev.key==='Home')vai(0);else if(ev.key==='End')vai(s.length-1);else if(ev.key==='f'||ev.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
 else if(ev.key==='p'||ev.key==='P')window.open('http://127.0.0.1:8451/painel.html','_blank')});
 palco.addEventListener('click',ev=>{if(!ev.target.closest('a'))vai(ev.clientX>innerWidth/2?i+1:i-1)});addEventListener('resize',ajusta);ajusta();vai(i);
-</script><a href="http://127.0.0.1:8451/" style="position:fixed;top:10px;left:10px;z-index:9999;padding:4px 9px;border-radius:6px;background:rgba(15,23,42,0.72);color:#e2e8f0;text-decoration:none;font:500 11.5px/1.2 system-ui,sans-serif;border:1px solid rgba(148,163,184,0.28);">← Início</a>
-</body></html>
+</script></body></html>
